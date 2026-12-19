@@ -40,3 +40,5 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=puremania
+          cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,scope=puremania,mode=max,ignore-error=true' || '' }}
