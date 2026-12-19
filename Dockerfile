@@ -20,7 +20,6 @@ RUN npm ci
 
 COPY build.js index.html.local ./
 COPY static ./static
-COPY index.html.local ./index.html.local
 
 RUN npm run build
 
