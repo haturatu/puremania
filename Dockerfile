@@ -7,19 +7,22 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 
-COPY . .
+COPY cmd ./cmd
+COPY internal ./internal
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/puremania ./cmd/puremania
 
 FROM node:26.12.1-bookworm-slim AS frontend
 
 WORKDIR /src
 
-COPY package.json build.js ./
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY build.js index.html.local ./
 COPY static ./static
 COPY index.html.local ./index.html.local
 
-RUN npm install \
-    && npm run build
+RUN npm run build
 
 FROM mwader/static-ffmpeg:8.1.2 AS static-ffmpeg
 

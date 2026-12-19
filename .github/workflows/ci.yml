@@ -247,8 +247,8 @@ jobs:
           context: .
           load: true
           tags: puremania:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # The main branch publishes the shared cache. PRs only read it.
+          cache-from: type=gha,scope=puremania
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
