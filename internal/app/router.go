@@ -25,6 +25,7 @@ func NewRouter(cfg *types.Config, handler *handlers.Handler) http.Handler {
 	api.HandleFunc("/files/upload-sessions/{id}/complete", handler.CompleteUpload).Methods("POST")
 	api.HandleFunc("/files/download", handler.DownloadFile).Methods("GET")
 	api.HandleFunc("/files/content", handler.GetFileContent).Methods("GET")
+	api.HandleFunc("/files/cbz", handler.GetCBZ).Methods("GET")
 	api.HandleFunc("/files/download-zip", handler.DownloadZip).Methods("POST")
 	api.HandleFunc("/files/download-zip/{token}", handler.DownloadPreparedZip).Methods("GET")
 	api.HandleFunc("/files/save", handler.SaveFile).Methods("POST")

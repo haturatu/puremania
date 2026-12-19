@@ -1,0 +1,102 @@
+.comic-viewer .dialog-panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 96vw;
+    height: 96dvh;
+    max-width: none;
+    max-height: none;
+    color: var(--text-primary);
+}
+
+.comic-viewer .dialog-header,
+.comic-viewer footer:not([hidden]) {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 6px 12px;
+    background: var(--bg-secondary);
+}
+
+.comic-viewer .dialog-title {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.comic-viewer button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    cursor: pointer;
+}
+
+.comic-viewer button:disabled { opacity: .4; cursor: default; }
+.comic-viewer button:enabled:hover,
+.comic-viewer button[aria-pressed="true"] {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.comic-viewer input {
+    min-width: 0;
+    flex: 1;
+    height: 44px;
+    accent-color: var(--accent-primary);
+}
+
+.comic-viewer output { font-variant-numeric: tabular-nums; }
+.comic-viewer :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -2px; }
+
+.comic-pages {
+    position: relative;
+    display: flex;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior: contain;
+    background: var(--bg-primary);
+}
+
+.comic-pages:not(.vertical) { touch-action: pan-y pinch-zoom; }
+
+.comic-pages p { margin: auto; padding: 16px; }
+.comic-pages > div {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    scroll-snap-align: start;
+    overflow-wrap: anywhere;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.comic-pages img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.comic-pages.vertical {
+    display: block;
+    overflow: hidden auto;
+    scroll-snap-type: none;
+}
+
+.comic-pages.vertical > div {
+    max-width: 1000px;
+    margin: auto;
+    display: block;
+}
+
+.comic-pages.vertical img {
+    display: block;
+    height: auto;
+    aspect-ratio: auto 2 / 3;
+}
+
+@media (max-width: 768px) {
+    .comic-viewer .dialog-panel { width: 100%; height: 100%; border: none; }
+}

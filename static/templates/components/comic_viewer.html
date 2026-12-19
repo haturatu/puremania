@@ -1,0 +1,18 @@
+<template>
+    <div class="dialog-panel">
+        <header class="dialog-header">
+            <span class="dialog-title" dir="auto"></span>
+            <button type="button" class="comic-mode" aria-label="Vertical scrolling" aria-pressed="false">Vertical</button>
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+        </header>
+        <div class="comic-pages" tabindex="0" role="region" aria-label="Comic pages">
+            <p role="status">Loading pages…</p>
+        </div>
+        <footer hidden>
+            <button type="button" aria-label="Previous page">◀</button>
+            <input type="range" aria-label="Page" min="1" value="1">
+            <output></output>
+            <button type="button" aria-label="Next page">▶</button>
+        </footer>
+    </div>
+</template>

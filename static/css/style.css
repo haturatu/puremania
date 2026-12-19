@@ -11,6 +11,7 @@
 @import url('components/file-browser.css') layer(components);
 @import url('components/media-player.css') layer(components);
 @import url('components/image-viewer.css') layer(components);
+@import url('components/comic-viewer.css') layer(components);
 @import url('components/search.css') layer(components);
 @import url('components/toast.css') layer(components);
 @import url('components/editor.css') layer(components);

@@ -1,3 +1,4 @@
+import { openComic } from './comic.js';
 import { loadTemplates } from './template.js';
 import { AppStateStore } from './state.js';
 import { ALL_TEMPLATES } from './template-registry.js';
@@ -72,6 +73,7 @@ class FileManagerApp {
     }
 
     openFile(path, mimeType) {
+        if (/\.cbz$/i.test(path)) return openComic(path);
         if (!mimeType) {
             const ext = path.split('.').pop().toLowerCase();
             if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(ext)) {
