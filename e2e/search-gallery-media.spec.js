@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from './fixtures.js';
 import {
     fileItem,
@@ -57,4 +58,22 @@ test('opens image navigation and media controls in Chromium', async ({ page }) =
     await mediaResponse;
     await expect(page.locator('.media-player')).toBeVisible();
     await expect(page.locator('.media-player audio')).toHaveAttribute('src', /\/api\/files\/download/);
+});
+
+test('reads CBZ pages in numeric order and switches reading mode', async ({ page }) => {
+    await seedFiles({ 'book.CBZ': await readFile('e2e/fixtures/pages.cbz') });
+    await openApp(page);
+    await openFileItem(page, 'book.CBZ');
+    const viewer = page.locator('.comic-viewer');
+    await expect(viewer.locator('img').first()).toHaveAttribute('alt', 'chapter/1.png');
+    await expect(viewer.locator('img').first()).toHaveJSProperty('naturalWidth', 1);
+    await viewer.getByLabel('Next page').click();
+    await expect(viewer.locator('output')).toHaveText('2 / 3');
+    await page.keyboard.press('ArrowRight');
+    await expect(viewer.locator('img').last()).toBeInViewport();
+    await expect(viewer.getByLabel('Next page')).toBeDisabled();
+    await viewer.getByLabel('Vertical scrolling').click();
+    await expect(viewer.locator('.comic-pages.vertical img').last()).toBeInViewport();
+    await page.keyboard.press('Escape');
+    await expect(viewer).toHaveCount(0);
 });
