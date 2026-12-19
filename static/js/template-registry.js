@@ -16,6 +16,7 @@ export const TEMPLATES = Object.freeze({
     navItem: component('nav_item'),
     progressOverlay: component('progress_overlay'),
     imageViewer: component('image_viewer'),
+    comicViewer: component('comic_viewer'),
     aria2Header: component('aria2c_header'),
     aria2Empty: component('aria2c_no_downloads'),
     aria2Table: component('aria2c_table'),
@@ -48,7 +49,7 @@ export const TEMPLATE_GROUPS = Object.freeze({
         TEMPLATES.completionDropdown, TEMPLATES.completionItem, TEMPLATES.searchModal,
         TEMPLATES.searchResultsHeader, TEMPLATES.searchNoResults
     ]),
-    overlays: Object.freeze([TEMPLATES.toast, TEMPLATES.progressOverlay, TEMPLATES.imageViewer])
+    overlays: Object.freeze([TEMPLATES.toast, TEMPLATES.progressOverlay, TEMPLATES.imageViewer, TEMPLATES.comicViewer])
 });
 
 export const ALL_TEMPLATES = Object.freeze([...new Set(Object.values(TEMPLATE_GROUPS).flat())]);
