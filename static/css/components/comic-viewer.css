@@ -60,6 +60,8 @@
     background: var(--bg-primary);
 }
 
+.comic-pages:not(.vertical) { touch-action: pan-y pinch-zoom; }
+
 .comic-pages p { margin: auto; padding: 16px; }
 .comic-pages > div {
     flex: 0 0 100%;

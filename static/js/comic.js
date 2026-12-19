@@ -77,6 +77,25 @@ export async function openComic(path) {
         mode.setAttribute('aria-pressed', String(vertical));
         go(current);
     };
+    // Handle one-finger page turns without competing with native scroll snapping.
+    let start = null;
+    viewport.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 && !viewport.classList.contains('vertical')
+            ? event.touches[0] : null;
+    }, { passive: true });
+    viewport.addEventListener('touchcancel', () => { start = null; });
+    viewport.addEventListener('touchend', event => {
+        const origin = start;
+        start = null;
+        if (!origin || viewport.classList.contains('vertical')) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - origin.clientX;
+        const dy = end.clientY - origin.clientY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+            go(current + (dx < 0 ? 1 : -1));
+        }
+    }, { passive: true });
+
     modal.onkeydown = event => {
         if (event.target === range || event.altKey || event.metaKey || event.ctrlKey) return;
         const targets = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: pages.length - 1 };
